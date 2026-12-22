@@ -159,6 +159,20 @@ def independent_3() -> None:
         print(batch)
 
 
+# САМОСТОЯТЕЛЬНАЯ РАБОТА. Задание 4. Инверсия словаря.
+def invert_dict(data: dict[str, int]) -> dict[int, list[str]]:
+    return {
+        value: [key for key, current in data.items() if current == value]
+        for value in sorted(set(data.values()))
+    }
+
+
+def independent_4() -> None:
+    data = {"Анна": 5, "Иван": 4, "Мария": 5}
+    print("Исходный словарь:", data)
+    print("Инвертированный словарь:", invert_dict(data))
+
+
 # Меню для запуска всех заданий без комментирования кода.
 TASKS = {
     "1": ("Практика 1. Частота слов", practice_1),
@@ -168,6 +182,7 @@ TASKS = {
     "5": ("СР 1. Инвентарь", independent_1),
     "6": ("СР 2. Пересечение текстов", independent_2),
     "7": ("СР 3. Разбиение на части", independent_3),
+    "8": ("СР 4. Инверсия словаря (доп.)", independent_4),
 }
 
 
@@ -186,7 +201,7 @@ def main() -> None:
         elif choice in TASKS:
             run_task(choice)
         else:
-            print("Введите номер от 1 до 7 или all.")
+            print("Введите номер от 1 до 8 или all.")
         return
 
     while True:
