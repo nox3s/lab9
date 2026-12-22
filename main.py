@@ -1,0 +1,85 @@
+"""Лабораторная работа № 9. Продвинутые структуры данных."""
+
+import re
+import sys
+from collections.abc import Iterable, Iterator
+from ipaddress import IPv4Address
+from math import isqrt
+from pathlib import Path
+from typing import TypeVar
+
+T = TypeVar("T")
+LOG_PATH = Path(__file__).with_name("logs.txt")
+
+
+# ПРАКТИКА. Задание 1. Подсчёт частоты слов.
+def split_words(text: str) -> list[str]:
+    return re.findall(r"[^\W_]+", text.lower())
+
+
+def word_frequency(text: str) -> dict[str, int]:
+    words = split_words(text)
+    return {word: words.count(word) for word in sorted(set(words))}
+
+
+def practice_1() -> None:
+    text = "Python это круто. Python прост. Python мощен!"
+    frequencies = word_frequency(text)
+    print("Текст:", text)
+    print("Словарь частот:", frequencies)
+    if frequencies:
+        most_common = max(frequencies, key=frequencies.get)
+        count = frequencies[most_common]
+        print(f"Самое частое: {most_common} ({count} раз)")
+    else:
+        print("В тексте нет слов.")
+
+
+# Меню для запуска всех заданий без комментирования кода.
+TASKS = {
+    "1": ("Практика 1. Частота слов", practice_1),
+}
+
+
+def run_task(choice: str) -> None:
+    title, task = TASKS[choice]
+    print(f"\n{title}")
+    task()
+
+
+def main() -> None:
+    if len(sys.argv) > 1:
+        choice = sys.argv[1]
+        if choice == "all":
+            for key in TASKS:
+                run_task(key)
+        elif choice in TASKS:
+            run_task(choice)
+        else:
+            print("Введите номер от 1 до 1 или all.")
+        return
+
+    while True:
+        print("\nМЕНЮ")
+        for key, (title, _) in TASKS.items():
+            print(f"{key}. {title}")
+        print("11. Выполнить все задания с примерами")
+        print("0. Выход")
+        choice = input("Выберите пункт: ").strip()
+        try:
+            if choice == "0":
+                print("Выход из программы")
+                break
+            if choice == "11":
+                for key in TASKS:
+                    run_task(key)
+            elif choice in TASKS:
+                run_task(choice)
+            else:
+                print("Неверный пункт меню")
+        except (ValueError, OSError) as error:
+            print("Ошибка:", error)
+
+
+if __name__ == "__main__":
+    main()
