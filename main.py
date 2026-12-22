@@ -120,6 +120,21 @@ def independent_1() -> None:
     print("Удаление карандашей:", stock)
 
 
+# САМОСТОЯТЕЛЬНАЯ РАБОТА. Задание 2. Пересечение текстов.
+def common_words(text1: str, text2: str) -> set[str]:
+    words1 = {word for word in split_words(text1)}
+    words2 = {word for word in split_words(text2)}
+    return words1 & words2
+
+
+def independent_2() -> None:
+    text1 = "Python и C++ — языки программирования."
+    text2 = "Python удобен для программирования."
+    print("Текст 1:", text1)
+    print("Текст 2:", text2)
+    print("Общие слова:", ", ".join(sorted(common_words(text1, text2))))
+
+
 # Меню для запуска всех заданий без комментирования кода.
 TASKS = {
     "1": ("Практика 1. Частота слов", practice_1),
@@ -127,6 +142,7 @@ TASKS = {
     "3": ("Практика 3. Фибоначчи", practice_3),
     "4": ("Практика 4. Вариант 5: чётные числа", practice_4),
     "5": ("СР 1. Инвентарь", independent_1),
+    "6": ("СР 2. Пересечение текстов", independent_2),
 }
 
 
@@ -145,7 +161,7 @@ def main() -> None:
         elif choice in TASKS:
             run_task(choice)
         else:
-            print("Введите номер от 1 до 5 или all.")
+            print("Введите номер от 1 до 6 или all.")
         return
 
     while True:
