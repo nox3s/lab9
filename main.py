@@ -70,11 +70,26 @@ def practice_3() -> None:
     print()
 
 
+# ПРАКТИКА. Задание 4. Вариант 5 — генератор чётных чисел.
+def even_numbers(start: int, end: int) -> Iterator[int]:
+    for number in range(start, end + 1):
+        if number % 2 == 0:
+            yield number
+
+
+def practice_4(start: int = -3, end: int = 10) -> None:
+    print(f"Чётные числа от {start} до {end}:")
+    for number in even_numbers(start, end):
+        print(number, end=" ")
+    print()
+
+
 # Меню для запуска всех заданий без комментирования кода.
 TASKS = {
     "1": ("Практика 1. Частота слов", practice_1),
     "2": ("Практика 2. Уникальные IP", practice_2),
     "3": ("Практика 3. Фибоначчи", practice_3),
+    "4": ("Практика 4. Вариант 5: чётные числа", practice_4),
 }
 
 
@@ -93,7 +108,7 @@ def main() -> None:
         elif choice in TASKS:
             run_task(choice)
         else:
-            print("Введите номер от 1 до 3 или all.")
+            print("Введите номер от 1 до 4 или all.")
         return
 
     while True:
@@ -107,7 +122,14 @@ def main() -> None:
             if choice == "0":
                 print("Выход из программы")
                 break
-            if choice == "11":
+            if choice == "4":
+                start = int(input("Начало диапазона: "))
+                end = int(input("Конец диапазона: "))
+                if start > end:
+                    print("Начало не должно превышать конец диапазона.")
+                else:
+                    practice_4(start, end)
+            elif choice == "11":
                 for key in TASKS:
                     run_task(key)
             elif choice in TASKS:

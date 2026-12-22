@@ -91,6 +91,28 @@ void practice3() {
     std::cout << "\n";
 }
 
+// Задание 4. Вариант 5. Ленивый диапазон чётных чисел.
+auto evenNumbers(int start, int end) {
+    // iota не формирует вектор, filter проверяет при обходе.
+    long long first = start;
+    long long last = start <= end
+                         ? static_cast<long long>(end) + 1
+                         : first;
+    return std::views::iota(first, last)
+           | std::views::filter([](long long number) {
+                 return number % 2 == 0;
+             });
+}
+
+void practice4(int start = -3, int end = 10) {
+    std::cout << "Чётные числа от " << start
+              << " до " << end << ":\n";
+    for (long long number : evenNumbers(start, end)) {
+        std::cout << number << " ";
+    }
+    std::cout << "\n";
+}
+
 int main(int argc, char* argv[]) {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
@@ -107,6 +129,19 @@ int main(int argc, char* argv[]) {
     if (choice == "3" || choice == "all") {
         std::cout << "\nПрактика 3. Фибоначчи\n";
         practice3();
+    }
+    if (choice == "4" || choice == "all") {
+        std::cout << "\nПрактика 4. Вариант 5: чётные числа\n";
+        try {
+            if (choice == "4" && argc == 4) {
+                practice4(std::stoi(argv[2]), std::stoi(argv[3]));
+            } else {
+                practice4();
+            }
+        } catch (const std::exception&) {
+            std::cerr << "Некорректный диапазон.\n";
+            return 1;
+        }
     }
     return 0;
 }
