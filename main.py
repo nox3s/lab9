@@ -135,6 +135,30 @@ def independent_2() -> None:
     print("Общие слова:", ", ".join(sorted(common_words(text1, text2))))
 
 
+# САМОСТОЯТЕЛЬНАЯ РАБОТА. Задание 3. Разбиение на части.
+def batch_generator(
+    iterable: Iterable[T], size: int
+) -> Iterator[list[T]]:
+    if size <= 0:
+        raise ValueError("Размер части должен быть больше нуля.")
+    batch = []
+    for item in iterable:
+        batch.append(item)
+        if len(batch) == size:
+            yield batch
+            batch = []
+    if batch:
+        yield batch
+
+
+def independent_3() -> None:
+    numbers = list(range(1, 11))
+    print("Исходный список:", numbers)
+    print("Размер части: 3")
+    for batch in batch_generator(numbers, 3):
+        print(batch)
+
+
 # Меню для запуска всех заданий без комментирования кода.
 TASKS = {
     "1": ("Практика 1. Частота слов", practice_1),
@@ -143,6 +167,7 @@ TASKS = {
     "4": ("Практика 4. Вариант 5: чётные числа", practice_4),
     "5": ("СР 1. Инвентарь", independent_1),
     "6": ("СР 2. Пересечение текстов", independent_2),
+    "7": ("СР 3. Разбиение на части", independent_3),
 }
 
 
@@ -161,7 +186,7 @@ def main() -> None:
         elif choice in TASKS:
             run_task(choice)
         else:
-            print("Введите номер от 1 до 6 или all.")
+            print("Введите номер от 1 до 7 или all.")
         return
 
     while True:
