@@ -84,12 +84,49 @@ def practice_4(start: int = -3, end: int = 10) -> None:
     print()
 
 
+# САМОСТОЯТЕЛЬНАЯ РАБОТА. Задание 1. Инвентарь.
+def add_product(stock: dict[str, int], name: str, amount: int) -> None:
+    if not name.strip() or amount <= 0:
+        raise ValueError("Введите название и положительное количество.")
+    stock[name] = stock.get(name, 0) + amount
+
+
+def remove_product(stock: dict[str, int], name: str) -> bool:
+    if name not in stock:
+        return False
+    del stock[name]
+    return True
+
+
+def update_quantity(
+    stock: dict[str, int], name: str, amount: int
+) -> bool:
+    if amount < 0:
+        raise ValueError("Количество не может быть отрицательным.")
+    if name not in stock:
+        return False
+    stock[name] = amount
+    return True
+
+
+def independent_1() -> None:
+    stock = {"Карандаши": 10, "Тетради": 5}
+    print("Исходный инвентарь:", stock)
+    add_product(stock, "Ручки", 8)
+    print("Добавление ручек:", stock)
+    update_quantity(stock, "Тетради", 12)
+    print("Обновление тетрадей:", stock)
+    remove_product(stock, "Карандаши")
+    print("Удаление карандашей:", stock)
+
+
 # Меню для запуска всех заданий без комментирования кода.
 TASKS = {
     "1": ("Практика 1. Частота слов", practice_1),
     "2": ("Практика 2. Уникальные IP", practice_2),
     "3": ("Практика 3. Фибоначчи", practice_3),
     "4": ("Практика 4. Вариант 5: чётные числа", practice_4),
+    "5": ("СР 1. Инвентарь", independent_1),
 }
 
 
@@ -108,7 +145,7 @@ def main() -> None:
         elif choice in TASKS:
             run_task(choice)
         else:
-            print("Введите номер от 1 до 4 или all.")
+            print("Введите номер от 1 до 5 или all.")
         return
 
     while True:
