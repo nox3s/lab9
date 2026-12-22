@@ -49,6 +49,35 @@ void practice1() {
     }
 }
 
+// Задание 2. Поиск уникальных IP.
+std::array<int, 4> ipKey(const std::string& ip) {
+    std::array<int, 4> parts{};
+    std::istringstream input(ip);
+    char dot;
+    input >> parts[0] >> dot >> parts[1] >> dot
+          >> parts[2] >> dot >> parts[3];
+    return parts;
+}
+
+void practice2() {
+    std::vector<std::string> ips = {
+        "192.168.1.1", "10.0.0.5", "192.168.1.1",
+        "172.16.0.1", "10.0.0.5", "8.8.8.8"
+    };
+    std::set<std::string> unique(ips.begin(), ips.end());
+    std::vector<std::string> result(unique.begin(), unique.end());
+
+    // Числовая сортировка по октетам, как в Python.
+    std::sort(result.begin(), result.end(),
+              [](const auto& a, const auto& b) {
+                  return ipKey(a) < ipKey(b);
+              });
+    std::cout << "Уникальные IP:\n";
+    for (const auto& ip : result) {
+        std::cout << ip << "\n";
+    }
+}
+
 int main(int argc, char* argv[]) {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
@@ -57,6 +86,10 @@ int main(int argc, char* argv[]) {
     if (choice == "1" || choice == "all") {
         std::cout << "\nПрактика 1. Частота слов\n";
         practice1();
+    }
+    if (choice == "2" || choice == "all") {
+        std::cout << "\nПрактика 2. Уникальные IP\n";
+        practice2();
     }
     return 0;
 }

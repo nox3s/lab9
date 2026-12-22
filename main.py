@@ -35,9 +35,29 @@ def practice_1() -> None:
         print("В тексте нет слов.")
 
 
+# ПРАКТИКА. Задание 2. Поиск уникальных IP.
+def unique_ips(ips: list[str]) -> list[str]:
+    return sorted(set(ips), key=IPv4Address)
+
+
+def practice_2() -> None:
+    ips = [
+        "192.168.1.1",
+        "10.0.0.5",
+        "192.168.1.1",
+        "172.16.0.1",
+        "10.0.0.5",
+        "8.8.8.8",
+    ]
+    print("Уникальные IP:")
+    for ip in unique_ips(ips):
+        print(ip)
+
+
 # Меню для запуска всех заданий без комментирования кода.
 TASKS = {
     "1": ("Практика 1. Частота слов", practice_1),
+    "2": ("Практика 2. Уникальные IP", practice_2),
 }
 
 
@@ -56,7 +76,7 @@ def main() -> None:
         elif choice in TASKS:
             run_task(choice)
         else:
-            print("Введите номер от 1 до 1 или all.")
+            print("Введите номер от 1 до 2 или all.")
         return
 
     while True:
