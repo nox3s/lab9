@@ -173,6 +173,41 @@ def independent_4() -> None:
     print("Инвертированный словарь:", invert_dict(data))
 
 
+# САМОСТОЯТЕЛЬНАЯ РАБОТА. Задание 5. Анализ логов.
+def analyze_logs(path: Path) -> tuple[set[str], dict[str, int]]:
+    ips: set[str] = set()
+    requests: dict[str, int] = {}
+    with path.open(encoding="utf-8") as file:
+        for line in file:
+            # Принимаем формат IP STATUS и формат [IP] [STATUS].
+            parts = line.replace("[", "").replace("]", "").split()
+            if len(parts) != 2:
+                continue
+            ip, status = parts
+            try:
+                IPv4Address(ip)
+            except ValueError:
+                continue
+            if (
+                len(status) != 3
+                or not status.isascii()
+                or not status.isdigit()
+            ):
+                continue
+            ips.add(ip)
+            requests.setdefault(ip, 0)
+            if status == "200":
+                requests[ip] += 1
+    return ips, requests
+
+
+def independent_5() -> None:
+    ips, requests = analyze_logs(LOG_PATH)
+    print("Уникальные IP и количество запросов со статусом 200:")
+    for ip in unique_ips(list(ips)):
+        print(f"{ip}: {requests[ip]}")
+
+
 # Меню для запуска всех заданий без комментирования кода.
 TASKS = {
     "1": ("Практика 1. Частота слов", practice_1),
@@ -183,6 +218,7 @@ TASKS = {
     "6": ("СР 2. Пересечение текстов", independent_2),
     "7": ("СР 3. Разбиение на части", independent_3),
     "8": ("СР 4. Инверсия словаря (доп.)", independent_4),
+    "9": ("СР 5. Анализ логов (доп.)", independent_5),
 }
 
 
@@ -201,7 +237,7 @@ def main() -> None:
         elif choice in TASKS:
             run_task(choice)
         else:
-            print("Введите номер от 1 до 8 или all.")
+            print("Введите номер от 1 до 9 или all.")
         return
 
     while True:
