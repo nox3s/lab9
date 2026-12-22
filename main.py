@@ -54,10 +54,27 @@ def practice_2() -> None:
         print(ip)
 
 
+# ПРАКТИКА. Задание 3. Бесконечный генератор Фибоначчи.
+def fibonacci() -> Iterator[int]:
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+
+def practice_3() -> None:
+    fib = fibonacci()
+    print("Первые 10 чисел Фибоначчи:")
+    for _ in range(10):
+        print(next(fib), end=" ")
+    print()
+
+
 # Меню для запуска всех заданий без комментирования кода.
 TASKS = {
     "1": ("Практика 1. Частота слов", practice_1),
     "2": ("Практика 2. Уникальные IP", practice_2),
+    "3": ("Практика 3. Фибоначчи", practice_3),
 }
 
 
@@ -76,7 +93,7 @@ def main() -> None:
         elif choice in TASKS:
             run_task(choice)
         else:
-            print("Введите номер от 1 до 2 или all.")
+            print("Введите номер от 1 до 3 или all.")
         return
 
     while True:

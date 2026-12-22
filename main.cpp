@@ -78,6 +78,19 @@ void practice2() {
     }
 }
 
+// Задание 3. Первые 10 чисел Фибоначчи.
+void practice3() {
+    long long a = 0, b = 1;
+    std::cout << "Первые 10 чисел Фибоначчи:\n";
+    for (int i = 0; i < 10; ++i) {
+        std::cout << a << " ";
+        long long next = a + b;
+        a = b;
+        b = next;
+    }
+    std::cout << "\n";
+}
+
 int main(int argc, char* argv[]) {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
@@ -90,6 +103,10 @@ int main(int argc, char* argv[]) {
     if (choice == "2" || choice == "all") {
         std::cout << "\nПрактика 2. Уникальные IP\n";
         practice2();
+    }
+    if (choice == "3" || choice == "all") {
+        std::cout << "\nПрактика 3. Фибоначчи\n";
+        practice3();
     }
     return 0;
 }
