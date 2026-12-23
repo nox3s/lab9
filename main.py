@@ -208,6 +208,22 @@ def independent_5() -> None:
         print(f"{ip}: {requests[ip]}")
 
 
+# САМОСТОЯТЕЛЬНАЯ РАБОТА. Задание 6. Генератор простых чисел.
+def prime_generator() -> Iterator[int]:
+    number = 2
+    while True:
+        # Достаточно проверить делители до квадратного корня.
+        if all(number % d != 0 for d in range(2, isqrt(number) + 1)):
+            yield number
+        number += 1
+
+
+def independent_6() -> None:
+    primes = prime_generator()
+    print("Первые 20 простых чисел:")
+    print(" ".join(str(next(primes)) for _ in range(20)))
+
+
 # Меню для запуска всех заданий без комментирования кода.
 TASKS = {
     "1": ("Практика 1. Частота слов", practice_1),
@@ -219,6 +235,7 @@ TASKS = {
     "7": ("СР 3. Разбиение на части", independent_3),
     "8": ("СР 4. Инверсия словаря (доп.)", independent_4),
     "9": ("СР 5. Анализ логов (доп.)", independent_5),
+    "10": ("СР 6. Простые числа (доп.)", independent_6),
 }
 
 
@@ -237,7 +254,7 @@ def main() -> None:
         elif choice in TASKS:
             run_task(choice)
         else:
-            print("Введите номер от 1 до 9 или all.")
+            print("Введите номер от 1 до 10 или all.")
         return
 
     while True:
