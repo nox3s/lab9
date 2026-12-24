@@ -1,6 +1,7 @@
 """Лабораторная работа № 9. Продвинутые структуры данных."""
 
 import re
+import runpy
 import sys
 from collections.abc import Iterable, Iterator
 from ipaddress import IPv4Address
@@ -9,6 +10,7 @@ from pathlib import Path
 from typing import TypeVar
 
 T = TypeVar("T")
+TASK4_PATH = Path(__file__).with_name("task4.py")
 LOG_PATH = Path(__file__).with_name("logs.txt")
 
 
@@ -70,18 +72,24 @@ def practice_3() -> None:
     print()
 
 
-# ПРАКТИКА. Задание 4. Вариант 5 — генератор чётных чисел.
-def even_numbers(start: int, end: int) -> Iterator[int]:
-    for number in range(start, end + 1):
-        if number % 2 == 0:
-            yield number
+# ГРУППОВОЕ ЗАДАНИЕ 4. Вариант 5 — генератор чётных чисел.
+def practice_4(*, example: bool = False) -> None:
+    # Скрипт запрашивает границы сразу при запуске.
+    if not example:
+        runpy.run_path(str(TASK4_PATH), run_name="__main__")
+        return
 
+    # Для общего показа передаём готовые ответы только в task4.py.
+    answers = iter(("-3", "10"))
 
-def practice_4(start: int = -3, end: int = 10) -> None:
-    print(f"Чётные числа от {start} до {end}:")
-    for number in even_numbers(start, end):
-        print(number, end=" ")
-    print()
+    def example_input(prompt: str) -> str:
+        value = next(answers)
+        print(prompt, value)
+        return value
+
+    runpy.run_path(
+        str(TASK4_PATH), run_name="__main__", init_globals={"input": example_input}
+    )
 
 
 # САМОСТОЯТЕЛЬНАЯ РАБОТА. Задание 1. Инвентарь.
@@ -229,7 +237,7 @@ TASKS = {
     "1": ("Практика 1. Частота слов", practice_1),
     "2": ("Практика 2. Уникальные IP", practice_2),
     "3": ("Практика 3. Фибоначчи", practice_3),
-    "4": ("Практика 4. Вариант 5: чётные числа", practice_4),
+    "4": ("Групповое задание 4. Вариант 5: чётные числа", practice_4),
     "5": ("СР 1. Инвентарь", independent_1),
     "6": ("СР 2. Пересечение текстов", independent_2),
     "7": ("СР 3. Разбиение на части", independent_3),
@@ -239,10 +247,13 @@ TASKS = {
 }
 
 
-def run_task(choice: str) -> None:
+def run_task(choice: str, *, example: bool = False) -> None:
     title, task = TASKS[choice]
     print(f"\n{title}")
-    task()
+    if choice == "4" and example:
+        practice_4(example=True)
+    else:
+        task()
 
 
 def main() -> None:
@@ -250,7 +261,7 @@ def main() -> None:
         choice = sys.argv[1]
         if choice == "all":
             for key in TASKS:
-                run_task(key)
+                run_task(key, example=True)
         elif choice in TASKS:
             run_task(choice)
         else:
@@ -268,16 +279,9 @@ def main() -> None:
             if choice == "0":
                 print("Выход из программы")
                 break
-            if choice == "4":
-                start = int(input("Начало диапазона: "))
-                end = int(input("Конец диапазона: "))
-                if start > end:
-                    print("Начало не должно превышать конец диапазона.")
-                else:
-                    practice_4(start, end)
-            elif choice == "11":
+            if choice == "11":
                 for key in TASKS:
-                    run_task(key)
+                    run_task(key, example=True)
             elif choice in TASKS:
                 run_task(choice)
             else:
